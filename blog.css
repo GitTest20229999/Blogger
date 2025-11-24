@@ -1,0 +1,97 @@
+ .page_body { margin-left:auto !important; }
+.page_body .centered{ width: 80% !important; max-width: 80% !important; }
+.centered-top,.blogger, .image-attribution {display:none;}
+@media screen and (max-width: 768px) {
+.page_body .centered{ width: 100% !important; max-width: 100% !important; }
+}
+
+.container{ max-width: none !important; }
+.post-outer-container{ width: 100% !important; }
+.sidebar-container{ display: none !important; }
+
+/* --- CSS CŨ GIỮ NGUYÊN --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f4f4f4; color: #333; line-height: 1.6; }
+a { text-decoration: none; color: inherit !important; }
+p>a { text-decoration: underline;} 
+ul { list-style: none; }
+/* --- CSS CHO TOP MENU BAR --- */
+.top-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px; /* Khoảng cách giữa các menu */
+}
+
+.top-link {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8); /* Màu trắng hơi mờ */
+  font-weight: 500;
+  padding-bottom: 5px; /* Tạo khoảng trống cho gạch chân */
+  border-bottom: 3px solid transparent; /* Gạch chân ẩn */
+  transition: all 0.3s ease;
+}
+
+/* Hiệu ứng khi di chuột */
+.top-link:hover {
+  color: #ffffff;
+}
+
+/* --- TRẠNG THÁI ACTIVE (ĐANG CHỌN) --- */
+.top-link.active-top {
+  color: #ffffff; /* Trắng sáng */
+  border-bottom: 3px solid #3498db; /* Gạch chân màu xanh */
+}
+
+header { background: #2c3e50; color: white; padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; }
+	
+.container { display: flex; max-width: 1200px; margin: 20px auto; padding: 0 20px; gap: 30px; }
+main.content { width: 75%; }
+.blog-post { background: white; padding: 30px; margin-bottom: 30px; border-radius: 8px; }
+
+aside.left-menu { width: 25%; background: white; padding: 20px; border-radius: 8px; height: fit-content; }
+
+.sidebar-title { font-size: 1.1rem; margin-bottom: 15px; border-bottom: 2px solid #3498db; padding-bottom: 5px; color: #2c3e50; }
+
+/* --- CSS MENU ITEM --- */
+.menu-item {
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: 0.2s;
+  font-weight: 500;
+}
+
+.menu-item:hover { background-color: #ecf0f1; color: #2980b9; }
+
+/* --- CSS MỚI: Class Active cho mục đang chọn --- */
+/* Áp dụng cho cả menu cha (link) và menu con */
+.active-link {
+  color: #e74c3c !important; /* Màu đỏ cam nổi bật */
+  background-color: #ffe6e6 !important; /* Nền hồng nhạt */
+  font-weight: bold;
+}
+
+.arrow { font-size: 0.8rem; transition: transform 0.3s ease; }
+.has-child.open .arrow { transform: rotate(180deg); }
+
+.submenu {
+  display: none; padding-left: 20px; background-color: #f9f9f9;
+  border-left: 2px solid #eee; margin-top: 5px; margin-bottom: 10px;
+}
+
+.submenu li a { display: block; padding: 8px; font-size: 0.95rem; color: #666; transition: 0.2s; border-radius: 4px;}
+.submenu li a:hover { color: #e74c3c; padding-left: 5px; }
+
+.has-child.open .submenu { display: block; animation: fadeIn 0.3s ease-in-out; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .container { flex-direction: column; }
+  aside.left-menu, main.content { width: 100%; }
+}
